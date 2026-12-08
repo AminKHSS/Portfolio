@@ -1,0 +1,221 @@
+/* ==========================================================
+   style.css - Portfolio BTS SIO SISR
+   Couleurs, typographie et mise en page adaptable (Flexbox + Grid)
+   ========================================================== */
+
+/* ---------- 1. Couleurs et variables ---------- */
+:root {
+  --couleur-fond: #0f172a;        /* bleu nuit */
+  --couleur-fond-carte: #1e293b;  /* cartes */
+  --couleur-texte: #e2e8f0;       /* texte clair */
+  --couleur-texte-doux: #94a3b8;  /* texte secondaire */
+  --couleur-principale: #38bdf8;  /* bleu reseau */
+  --couleur-secondaire: #22c55e;  /* vert terminal */
+  --rayon: 12px;
+  --espace: 1.5rem;
+}
+
+/* ---------- 2. Reset et base ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---------- 3. Typographie ---------- */
+body {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--couleur-texte);
+  background-color: var(--couleur-fond);
+}
+
+h1, h2, h3 {
+  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+  line-height: 1.2;
+}
+
+h1 { font-size: 2.8rem; }
+h2 { font-size: 2rem; margin-bottom: var(--espace); color: var(--couleur-principale); }
+h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+
+p { color: var(--couleur-texte-doux); }
+
+a {
+  color: var(--couleur-principale);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  font-family: "Fira Code", "Courier New", monospace;
+  color: var(--couleur-secondaire);
+}
+
+/* ---------- 4. Mise en page generale ---------- */
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem var(--espace);
+}
+
+/* ---------- 5. En-tete / menu (Flexbox) ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: rgba(15, 23, 42, 0.95);
+  border-bottom: 1px solid var(--couleur-fond-carte);
+}
+
+nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem var(--espace);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--couleur-principale);
+}
+
+nav ul {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+nav a {
+  color: var(--couleur-texte);
+}
+
+/* ---------- 6. Bandeau d'accueil (Flexbox) ---------- */
+.hero {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.hero .metier {
+  font-size: 1.3rem;
+  color: var(--couleur-secondaire);
+}
+
+/* ---------- 7. Boutons ---------- */
+.bouton {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--rayon);
+  background-color: var(--couleur-principale);
+  color: var(--couleur-fond);
+  font-weight: 600;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.bouton:hover {
+  background-color: var(--couleur-secondaire);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+/* ---------- 8. Grille de projets / competences (Grid) ---------- */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espace);
+}
+
+.carte {
+  background-color: var(--couleur-fond-carte);
+  padding: var(--espace);
+  border-radius: var(--rayon);
+  border: 1px solid transparent;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.carte:hover {
+  border-color: var(--couleur-principale);
+  transform: translateY(-4px);
+}
+
+/* ---------- 9. Section A propos (Flexbox) ---------- */
+.a-propos {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.a-propos img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--couleur-principale);
+}
+
+/* ---------- 10. Pied de page ---------- */
+footer {
+  text-align: center;
+  padding: 2rem var(--espace);
+  color: var(--couleur-texte-doux);
+  border-top: 1px solid var(--couleur-fond-carte);
+}
+
+/* ---------- 11. Responsive ---------- */
+/* Tablette */
+@media (max-width: 900px) {
+  .grille {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.6rem; }
+
+  nav {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  nav ul {
+    gap: 1rem;
+  }
+
+  .grille {
+    grid-template-columns: 1fr;
+  }
+
+  .a-propos {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* ---------- 12. Pages supplementaires ---------- */
+.tag { font-size: 0.8rem; font-weight: 600; color: var(--couleur-secondaire); margin-bottom: 0.4rem; display: block; }
+.icone { width: 44px; height: 44px; border-radius: 50%; background: var(--couleur-principale); margin-bottom: 0.8rem; }
+.vignette { height: 150px; border-radius: 8px; background: var(--couleur-fond); margin-bottom: 1rem; }
+.photo { width: 220px; height: 220px; border-radius: 50%; border: 4px solid var(--couleur-principale); background: var(--couleur-fond-carte); flex-shrink: 0; }
+.contact { text-align: center; }
+.contact .bouton { margin: 1rem 0; }
+.fiche { margin-bottom: 2rem; }
+.fiche ul, .legal ul { margin: 0.5rem 0 0 1.2rem; color: var(--couleur-texte-doux); }
+.legal h2 { font-size: 1.4rem; margin-top: 1.5rem; }
+.legal p { margin-top: 0.5rem; }
