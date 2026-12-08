@@ -219,3 +219,19 @@ footer {
 .fiche ul, .legal ul { margin: 0.5rem 0 0 1.2rem; color: var(--couleur-texte-doux); }
 .legal h2 { font-size: 1.4rem; margin-top: 1.5rem; }
 .legal p { margin-top: 0.5rem; }
+
+/* ---------- 13. Alignement sur la maquette Figma ---------- */
+.hero { flex-direction: row; align-items: center; justify-content: space-between; gap: 3rem; min-height: 70vh; }
+.hero-texte { display: flex; flex-direction: column; gap: 1.2rem; max-width: 620px; }
+.hero h1 { font-size: 4rem; }
+.hero .boutons { display: flex; gap: 1rem; flex-wrap: wrap; }
+.bouton-contour { background: transparent; color: var(--couleur-principale); border: 1px solid var(--couleur-principale); }
+.bouton-contour:hover { color: var(--couleur-fond); }
+.photo-hero { width: 340px; height: 340px; }
+.grille-4 { grid-template-columns: repeat(4, 1fr); }
+.carte-projet { padding: 0; overflow: hidden; }
+.carte-projet .vignette { height: 160px; border-radius: 0; margin: 0; background: #334155; }
+.carte-texte { padding: 1.5rem; }
+.liens { font-size: 0.9rem; }
+@media (max-width: 900px) { .grille-4 { grid-template-columns: repeat(2, 1fr); } .hero { flex-direction: column-reverse; text-align: center; } .hero-texte { align-items: center; } .photo-hero { width: 220px; height: 220px; } }
+@media (max-width: 600px) { .grille-4 { grid-template-columns: 1fr; } .hero h1 { font-size: 2.6rem; } }
